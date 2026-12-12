@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gaming Backlog Tracker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Gaming Backlog Tracker</h1>
+        <p>Manage your games. Track your progress.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="row text-center mb-4">
+
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <h2 id="totalGames">0</h2>
+                    <p>Total Games</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <h2 id="completedGames">0</h2>
+                    <p>Completed</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <h2 id="playingGames">0</h2>
+                    <p>Playing</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <h2 id="backlogGames">0</h2>
+                    <p>Backlog</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="form-section mb-4">
+
+    <h2 id="formTitle">Add New Game</h2>
+
+    <form id="gameForm">
+
+        <input type="hidden" id="gameId">
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label for="title">Game Title</label>
+                <input type="text" id="title" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="genre">Genre</label>
+                <input type="text" id="genre" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="platform">Platform</label>
+                <input type="text" id="platform" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="developer">Developer</label>
+                <input type="text" id="developer" class="form-control" required>
+            </div>
+
+            <div class="col-md-4">
+                <label for="releaseYear">Release Year</label>
+                <input type="number" id="releaseYear" class="form-control" min="1950" required>
+            </div>
+
+            <div class="col-md-4">
+                <label for="status">Status</label>
+                <select id="status" class="form-select">
+                    <option>Backlog</option>
+                    <option>Playing</option>
+                    <option>Completed</option>
+                    <option>Dropped</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label for="rating">Rating (0-10)</label>
+                <input type="number" id="rating" class="form-control" min="0" max="10" value="0" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="hoursPlayed">Hours Played</label>
+                <input type="number" id="hoursPlayed" class="form-control" min="0" value="0" required>
+            </div>
+
+            <div class="col-md-6">
+                <label for="estimatedHours">Estimated Hours</label>
+                <input type="number" id="estimatedHours" class="form-control" min="0" value="0" required>
+            </div>
+
+            <div class="col-12">
+                <label for="imageUrl">Image URL</label>
+                <input type="url" id="imageUrl" class="form-control">
+            </div>
+
+            <div class="col-12">
+                <label for="notes">Notes</label>
+                <textarea id="notes" class="form-control" rows="3"></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit" id="submitButton" class="btn btn-primary mt-3">
+            Add Game
+        </button>
+
+        <button type="button" id="cancelButton" class="btn btn-secondary mt-3">
+            Cancel
+        </button>
+
+    </form>
+
+</section>
+
+        <section>
+            <h2>My Games</h2>
+
+            <div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+        <label for="searchInput">Search Games</label>
+        <input type="search" id="searchInput"
+               class="form-control"
+               placeholder="Search by title...">
+    </div>
+
+    <div class="col-md-3">
+        <label for="statusFilter">Filter by Status</label>
+        <select id="statusFilter" class="form-select">
+            <option value="All">All Games</option>
+            <option value="Backlog">Backlog</option>
+            <option value="Playing">Playing</option>
+            <option value="Completed">Completed</option>
+            <option value="Dropped">Dropped</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label for="sortFilter">Sort by</label>
+        <select id="sortFilter" class="form-select">
+            <option value="title">Title (A-Z)</option>
+            <option value="rating">Highest Rating</option>
+            <option value="hours">Most Played</option>
+            <option value="year">Newest Release</option>
+            <option value="estimated">Shortest Game</option>
+        </select>
+    </div>
+
+</div>
+
+            <div id="gameList" class="row g-3"></div>
+        </section>
+
+    <section class="mt-5 mb-4">
+
+    <h2>Gaming Statistics</h2>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h3>Games by Status</h3>
+                <div class="chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h3>Hours Played by Game</h3>
+                <div class="chart-container">
+                    <canvas id="hoursChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="chart-card">
+                <h3>Games by Genre</h3>
+                <div class="chart-container">
+                    <canvas id="genreChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
